@@ -1,14 +1,10 @@
-# 🛡️ AI Fake News Detection System with Explainable AI (XAI)
-### B.Sc. Artificial Intelligence & NLP Final Year Project Portfolio
-
----
+# 🛡️ AI Fake News Detection System
+-------------------------------------
 
 ## 📌 Project Overview
 The **AI Fake News Detection System** is an advanced, production-grade NLP platform designed to identify, assess, and explain the credibility of digital content (news articles, headlines, social media transcripts, and unverified summaries).
 
 By packaging state-of-the-art **Transformer models (RoBERTa, BART, DistilBERT)** alongside cooperative game-theory mathematical models (**SHAP**), the system classifies natural language content while decomposing and exposing word-token influence levels to prevent digital manipulation and promote informational hygiene.
-
-Dataset preprocessing and model development artifacts are stored in `backend/models/`, including TF-IDF vectorizer exports and the logistic regression model checkpoint created during dataset development.
 
 ---
 
@@ -31,7 +27,7 @@ Dataset preprocessing and model development artifacts are stored in `backend/mod
 5. **Clickbait and Exaggeration Miner:** Mines extreme capitalizations, punctuation abuses, and emotional trigger terms.
 6. **SQLite Relational Storage:** Automates session captures and tracks diagnostic status listings.
 7. **Interactive Dashboard Analytics:** Timeline sequence tracking, predictions counts, source breakdown charts, and average credibility parameters.
-8. **Priscine Light Academic UI Theme:** Built with Streamlit (Python).
+8. **Priscine Light Academic UI Theme:** Built with Streamlit (Python) and with there important libraries.
 
 ---
 
@@ -96,13 +92,12 @@ AI_Fake_News_Detection_System/
 │   └── fakenews_history.db  # SQLite persistent db file
 ├── datasets/                # CSV dataset anchors (ISOT, LIAR, Sentiment140)
 ├── docker/                  # Docker configs files
-├── docs/                    # Research documentation & Theses outlines
+├── docs/                    # Research documentation & Tehesis outlines
 ├── frontend/                # Streamlit Python frontend files
-│   └── app.py               # Streamlit master interface script
-├── backend/models/          # Serialized model artifacts and dataset development files
-│   ├── logistic_regression_model.joblib
-│   ├── tfidf_vectorizer.joblib
+│  └── app.py                # Streamlit master interface script
+│  └── config.toml           # Stores frontend settings like theme and server configuration.
 ├── logs/                    # Logging system target files
+├── models/                  # Loading and checkpoint configurations
 ├── notebooks/               # Jupyter training steps notebooks
 │   ├── 01_data_preprocessing.ipynb
 │   ├── 02_fake_news_training.ipynb
@@ -110,6 +105,7 @@ AI_Fake_News_Detection_System/
 │   ├── 04_sentiment_training.ipynb
 │   ├── 05_shap_explainability.ipynb
 │   └── 06_model_testing.ipynb
+│   └── fake_news_detection_merged_dataset_with_tuned_lr.ipynb
 ├── reports/                 # Academic precision benchmarks
 ├── saved_models/            # Serialized pickle model weights
 ├── tests/                   # Python modular unit test cases
@@ -119,29 +115,6 @@ AI_Fake_News_Detection_System/
 ```
 
 ---
-
-## 🧪 Model Development & Artifacts
-
-- **Notebook:** [backend/fake_news_detection_merged_dataset_with_tuned_lr.ipynb](backend/fake_news_detection_merged_dataset_with_tuned_lr.ipynb) — contains dataset merging, preprocessing, feature engineering, hyperparameter tuning, and baseline training (tuned Logistic Regression).
-- **Saved artifacts (backend/models/):**
-  - `tfidf_vectorizer.joblib` — TF‑IDF vectorizer fitted on the merged dataset.
-  - `logistic_regression_model.joblib` — Trained Logistic Regression classifier (baseline model used for quick inference and evaluation).
-  - Utility scripts for inference live in `backend/` (see `main.py`) or generate simple loaders as shown in the example below.
-- **Reproduce training:** Open the notebook above and run cells in order (requires the datasets in `datasets/`). Alternatively, re-run the training cells programmatically to regenerate the artifacts.
-- **Loading artifacts (example):**
-
-```python
-from joblib import load
-
-vectorizer = load('backend/models/tfidf_vectorizer.joblib')
-model = load('backend/models/logistic_regression_model.joblib')
-
-def predict_text(text: str):
-    X = vectorizer.transform([text])
-    return model.predict(X), model.predict_proba(X)
-```
-
-This section documents the core model-development outputs so collaborators can reproduce results or use the baseline artifacts for inference.
 
 ## 🔧 Installation and Execution Guide (Local Python Environment)
 
@@ -250,5 +223,4 @@ This binds:
 - **Principal AI Engineer:** `ramands243@gmail.com`
 
 
----
 *Developed under MIT Open Source compliance guidelines. Designed for seamless portability on Render, AWS, GCP, and Railway.*
