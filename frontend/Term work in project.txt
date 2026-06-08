@@ -1,0 +1,106 @@
+After analyzing a news article, the system shows three key indicators that help users understand both the credibility of the content and the AI model's confidence.
+These metrics are:
+- Decision Prediction
+- Authenticity Gauge
+- Certainty Index
+
+1. Decision Prediction
+Definition:
+Decision Prediction is the AI system's final classification after analyzing the news article.
+It reflects whether the article is judged to be trustworthy or not.
+
+Purpose:
+This metric gives a direct conclusion about the article's likely authenticity.
+
+Possible results:
+- Verified: The news appears credible and reliable.
+- Likely Verified: The news is probably trustworthy but may need additional confirmation.
+- Unverified: There is not enough evidence to confirm the news.
+- Suspicious: The content shows features commonly associated with misinformation.
+- Fake: The news is highly likely to be false or misleading.
+
+Example:
+Decision Prediction: Unverified
+Meaning: The model could not find enough evidence to classify the news as verified.
+
+2. Authenticity Gauge
+Definition:
+The Authenticity Gauge estimates how trustworthy the article appears based on the AI analysis.
+
+Purpose:
+It helps users understand the reliability of the news content.
+
+Interpretation:
+- 90% – 100%: Highly Authentic
+- 70% – 89%: Mostly Authentic
+- 50% – 69%: Moderately Authentic
+- 30% – 49%: Low Authenticity
+- Below 30%: Highly Questionable
+
+Example:
+Authenticity Gauge: 50%
+Meaning: The article has a moderate level of authenticity and should be
+ verified against trusted sources.
+
+How it is generated:
+The AI model computes the probability that the article belongs in a trustworthy news category, 
+then converts that probability into a percentage.
+
+3. Certainty Index
+Definition:
+The Certainty Index indicates how confident the AI model is in its final prediction.
+
+Purpose:
+While the Authenticity Gauge measures the news content's credibility, the Certainty 
+Index measures the model's confidence in its own decision.
+
+Interpretation:
+- 90% – 100%: Very High Confidence
+- 75% – 89%: High Confidence
+- 60% – 74%: Moderate Confidence
+- 40% – 59%: Low Confidence
+- Below 40%: Very Low Confidence
+
+Example:
+Certainty Index: 65%
+Meaning: The model is moderately confident that its classification is correct.
+
+How it is generated:
+The AI model assigns probabilities to multiple prediction classes. The highest 
+class probability becomes the Certainty Index.
+
+Difference between Authenticity Gauge and Certainty Index:
+- Authenticity Gauge measures the trustworthiness of the content.
+- Certainty Index measures how confident the AI model is in its prediction.
+
+Example:
+- Authenticity Gauge = 50%: The article appears only moderately trustworthy.
+- Certainty Index = 65%: The model is moderately confident in its decision.
+
+Example output analysis:
+If the system displays:
+- Decision Prediction: Unverified
+- Authenticity Gauge: 50%
+- Certainty Index: 65%
+
+Then:
+- The system could not confidently verify the article.
+- The article has moderate authenticity.
+- The model is moderately confident in its own decision.
+- Users should cross-check the information using trusted news sources.
+
+Summary:
+The AI Fake News Detection System provides a complete assessment through three indicators:
+- Decision Prediction: the final verdict.
+- Authenticity Gauge: the estimated credibility of the content.
+- Certainty Index: the AI model's confidence in its prediction.
+
+Together, these metrics help users make informed decisions about whether online information is reliable.
+
+Short viva answer:
+"The system generates three outputs after analyzing a news article. 
+Decision Prediction is the final classification. 
+Authenticity Gauge shows the estimated trustworthiness of the content. 
+Certainty Index shows the AI model's confidence in that decision. 
+These metrics help users understand both the credibility of the news
+ and the reliability of the AI system."

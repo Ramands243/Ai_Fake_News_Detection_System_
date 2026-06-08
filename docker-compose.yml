@@ -1,0 +1,40 @@
+"# Docker Compose configuration for the AI Fake News Detection System"
+"# This file declares and configures the services that make up the application.
+"# Use `docker compose up` to build and run the services together.
+
+version: '3.8'  # Compose file format version
+
+services:
+  # Backend service: runs the FastAPI (uvicorn) app defined in `backend.main`
+  backend:
+    build:
+      context: .            # build context (project root)
+      dockerfile: Dockerfile # Dockerfile to use for building image
+    container_name: fakenews_backend
+    ports:
+      - "8000:8000"        # map host port 8000 to container port 8000
+    environment:
+      - NODE_ENV=production # example environment variable
+      - DATABASE_URL=sqlite:///./database.db # connection string (SQLite file path)
+    volumes:
+      - .:/app               # mount project directory into container (useful for development)
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+      # command to start the backend with auto-reload (suitable for development)
+
+  # Frontend service: runs the Streamlit UI located at `frontend/app.py`
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fakenews_frontend
+    ports:
+      - "8501:8501"        # map host port 8501 to Streamlit's port inside container
+    environment:
+      - BACKEND_API_URL=http://backend:8000
+      # uses the docker service name `backend` to reach the backend container on port 8000
+    volumes:
+      - .:/app               # mount project directory so frontend code updates reflect immediately
+    command: streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0
+      # start Streamlit and listen on all interfaces so the container port is reachable
+    depends_on:
+      - backend              # ensure the backend service is started before frontend

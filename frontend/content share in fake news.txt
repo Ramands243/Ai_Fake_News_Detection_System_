@@ -1,0 +1,35 @@
+The Source Evaluation Type Context selector in the AI Fake News Detection / FNPLE System is a key feature that improves accuracy by identifying the format and source of the text.
+Natural language changes significantly depending on where it appears, so a single generic evaluation model is often not enough.
+By assigning input to one of these four contexts, the backend adapts its parser, model focus, and warning criteria.
+
+1. Pasted Article Content
+Represents: Full-length body text such as editorial essays, investigative journalism, or multi-paragraph news articles copied from websites.
+How it works:
+- Syntactic structure: Long text with formal grammar, complete sentences, and layered arguments.
+- Model treatment: FNPLE prioritizes factual consistency and summary coherence, using BART-style abstract models.
+- Abuse checks: Focuses on logical flow, evidence support, and similarity to known fake news article patterns.
+- Key indicator: Long articles should not rely on aggressive capitalization or excessive exclamation marks. If these appear, the system raises strong warnings about emotive manipulation.
+
+2. News Headline Banner
+Represents: Brief, attention-grabbing titles under 150 characters, like breaking news headlines and feed banners.
+How it works:
+- Syntactic structure: Short fragments, strong verbs, and compact wording.
+- Model treatment: FNPLE applies specialized clickbait detection patterns.
+- Abuse checks: Looks for sensational trigger words such as “Shocking,” “Secret Cure,” or “Exposed.”
+- Key indicator: Headlines may use title case or emphasis capitals, but excessive capitalization still generates a Capitalization Abuse flag. The system prioritizes headline-level semantics over long-form summary analysis.
+
+3. Social Media Transcript
+Represents: Text from social feeds, chat logs, Reddit posts, tweets, podcast transcripts, or video subtitle lines.
+How it works:
+- Syntactic structure: Informal language, slang, emotive tone, and inconsistent punctuation.
+- Model treatment: FNPLE integrates an emotion polarity engine to detect psychological manipulation.
+- Abuse checks: Detects extreme punctuation abuse such as “!!!” or “???” used to create panic or hype.
+- Key indicator: Social transcripts naturally score higher on emotional signals. The system adjusts by relaxing strict grammar checks while intensifying factual consensus validation.
+
+4. Alternative URL Metadata
+Represents: Extracted page titles, OpenGraph tags, and descriptions from unverified websites or blogs.
+How it works:
+- Syntactic structure: Dense keywords, SEO-optimized phrases, and mixed promotional content.
+- Model treatment: Compares text patterns against misinformation indices using TF-IDF and cosine similarity.
+- Abuse checks: Detects copied corporate or scientific language used to lend false credibility.
+- Key indicator: Metadata is treated as an early warning signal for SEO-based spoofing and propaganda before it spreads through search results.

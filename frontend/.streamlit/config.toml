@@ -1,0 +1,18 @@
+   # [theme]
+   # primaryColor = "#84a3d3"
+   # backgroundColor = "#657792b7"              # Pure warm light-dark theme gray
+   # secondaryBackgroundColor = "#75c097c7"     # Deep dark gray for sidebar & cards
+   # textColor = "#d3e1fd"                    # Clean off-white text
+   # font = "sans serif"
+
+[theme]
+primaryColor = "#2563EB"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#1E293B"
+textColor = "#F8FAFC"
+font = "sans serif"
+
+[server]
+headless = true
+enableCORS = false
+enableXsrfProtection = false
